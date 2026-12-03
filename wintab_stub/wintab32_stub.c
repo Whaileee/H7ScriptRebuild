@@ -1,0 +1,25 @@
+/* Stub Wintab32.dll: reports "no tablet" so MMH7Editor does not crash inside a broken system tablet driver.
+   Placed next to MMH7Editor-Win64-Shipping.exe it wins over C:\Windows\System32\Wintab32.dll (app dir is searched first). */
+#include <windows.h>
+#define Z0(name, ret, ...) __declspec(dllexport) ret WINAPI name(__VA_ARGS__) { return (ret)0; }
+Z0(WTInfoA, UINT, UINT c, UINT i, LPVOID o)
+Z0(WTInfoW, UINT, UINT c, UINT i, LPVOID o)
+Z0(WTOpenA, HANDLE, HWND h, LPVOID l, BOOL e)
+Z0(WTOpenW, HANDLE, HWND h, LPVOID l, BOOL e)
+Z0(WTClose, BOOL, HANDLE h)
+Z0(WTPacketsGet, int, HANDLE h, int n, LPVOID p)
+Z0(WTPacket, BOOL, HANDLE h, UINT s, LPVOID p)
+Z0(WTEnable, BOOL, HANDLE h, BOOL e)
+Z0(WTOverlap, BOOL, HANDLE h, BOOL t)
+Z0(WTConfig, BOOL, HANDLE h, HWND w)
+Z0(WTGetA, BOOL, HANDLE h, LPVOID l)
+Z0(WTGetW, BOOL, HANDLE h, LPVOID l)
+Z0(WTSetA, BOOL, HANDLE h, LPVOID l)
+Z0(WTSetW, BOOL, HANDLE h, LPVOID l)
+Z0(WTExtGet, BOOL, HANDLE h, UINT e, LPVOID d)
+Z0(WTExtSet, BOOL, HANDLE h, UINT e, LPVOID d)
+Z0(WTSave, BOOL, HANDLE h, LPVOID s)
+Z0(WTRestore, HANDLE, HWND w, LPVOID s, BOOL e)
+Z0(WTDataPeek, int, HANDLE h, UINT b, UINT e, int m, LPVOID p, LPINT n)
+Z0(WTQueueSizeSet, BOOL, HANDLE h, int n)
+Z0(WTQueueSizeGet, int, HANDLE h)
